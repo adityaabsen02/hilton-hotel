@@ -30,3 +30,10 @@ Semua slot foto sudah terisi. Untuk mengganti, timpa file JPG dengan nama yang s
 ## Halaman
 - `/` halaman depan publik (hero, fasilitas, tipe kamar, galeri)
 - `/login` login staf, lalu diarahkan ke `/admin`, `/resepsionis`, atau `/manager` sesuai role
+
+## Deploy ke Vercel
+Vercel tidak bisa mengakses MySQL di laptop, jadi database harus online (contoh: TiDB Cloud, kompatibel MySQL).
+1. Buat database cloud, jalankan isi `schema-cloud.sql` di SQL Editor-nya.
+2. Di Vercel: Add New > Project > import repository GitHub ini.
+3. Isi Environment Variables: `DB_HOST`, `DB_PORT` (4000 untuk TiDB), `DB_USER`, `DB_PASS`, `DB_NAME`, `DB_SSL=true`, `SESSION_SECRET` (teks acak panjang).
+4. Klik Deploy.
